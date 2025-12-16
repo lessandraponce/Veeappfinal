@@ -1,0 +1,36 @@
+function sendMessage() {
+  const input = document.getElementById("user-input");
+  const chatBox = document.getElementById("chat-box");
+  const message = input.value.trim();
+
+  if (message === "") return;
+
+  // Crear burbuja enviada
+  const msgDiv = document.createElement("div");
+  msgDiv.classList.add("chat-message", "sent");
+  msgDiv.textContent = message;
+
+  chatBox.appendChild(msgDiv);
+
+  // Limpiar input
+  input.value = "";
+
+  // Scroll automático
+  chatBox.scrollTop = chatBox.scrollHeight;
+
+  // Simular respuesta (opcional)
+  setTimeout(() => {
+    receiveMessage("Este libro me cambió la perspectiva de la vida T_T");
+  }, 800);
+}
+
+function receiveMessage(text) {
+  const chatBox = document.getElementById("chat-box");
+
+  const msgDiv = document.createElement("div");
+  msgDiv.classList.add("chat-message", "received");
+  msgDiv.textContent = text;
+
+  chatBox.appendChild(msgDiv);
+  chatBox.scrollTop = chatBox.scrollHeight;
+}
